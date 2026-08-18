@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper primitives
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Room documents
+    match /rooms/{roomId} {
+      allow get, list: if isValidId(roomId);
+      allow create: if isValidId(roomId) && incoming().roomCode is string && incoming().adminId is string;
+      allow update: if isValidId(roomId);
+      allow delete: if isValidId(roomId) && (request.auth != null && resource.data.adminId == request.auth.uid);
+
+      // Players subcollection
+      match /players/{playerId} {
+        allow get, list: if isValidId(roomId) && isValidId(playerId);
+        allow create: if isValidId(roomId) && isValidId(playerId) && incoming().name is string && incoming().name.size() >= 2 && incoming().name.size() <= 30;
+        allow update: if isValidId(roomId) && isValidId(playerId);
+        allow delete: if isValidId(roomId) && isValidId(playerId);
+      }
+
+      // Votes subcollection
+      match /rounds/{roundId}/votes/{playerId} {
+        allow get, list: if isValidId(roomId) && isValidId(roundId) && isValidId(playerId);
+        allow create: if isValidId(roomId) && isValidId(roundId) && isValidId(playerId) && (incoming().choice == 'correct' || incoming().choice == 'wrong');
+        allow update, delete: if false; // Votes are strictly immutable once cast
+      }
+    }
+  }
+}

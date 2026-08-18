@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "Multiplayer quiz room state and settings",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "description": "6-character unique room code"
+        },
+        "adminId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID or playerId of the room creator"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lobby", "countdown", "buzzer_active", "answering", "voting", "vote_result", "paused", "ended"],
+          "description": "Current room game state"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Room creation timestamp"
+        },
+        "maxPlayers": {
+          "type": "number",
+          "description": "Maximum number of players permitted in room"
+        },
+        "scoreCorrect": {
+          "type": "number",
+          "description": "Points awarded for correct answer"
+        },
+        "scoreWrong": {
+          "type": "number",
+          "description": "Points deducted for wrong answer"
+        },
+        "wrongScoreEnabled": {
+          "type": "boolean",
+          "description": "Whether wrong answers penalize points"
+        },
+        "votingDuration": {
+          "type": "number",
+          "description": "Duration of voting window in seconds"
+        },
+        "currentRound": {
+          "type": "number",
+          "description": "Current active round sequence number"
+        },
+        "buzzerStatus": {
+          "type": "string",
+          "enum": ["inactive", "active", "locked"],
+          "description": "Status of the buzzer lock"
+        },
+        "winnerPlayerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "PlayerId of the quickest buzzer presser"
+        },
+        "winnerName": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Name of the answering player"
+        },
+        "correctVotes": {
+          "type": "number",
+          "description": "Total correct votes in current round"
+        },
+        "wrongVotes": {
+          "type": "number",
+          "description": "Total wrong votes in current round"
+        },
+        "votingEndsAt": {
+          "type": "number",
+          "description": "Epoch timestamp when current voting expires"
+        }
+      },
+      "required": ["roomCode", "adminId", "status", "createdAt"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "Player profile and score record inside a room",
+      "type": "object",
+      "properties": {
+        "playerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Unique player ID"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30,
+          "description": "Player display name"
+        },
+        "score": {
+          "type": "number",
+          "description": "Accumulated game score"
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "Total correctly voted answers"
+        },
+        "wrongCount": {
+          "type": "number",
+          "description": "Total wrongly voted answers"
+        },
+        "buzzerWins": {
+          "type": "number",
+          "description": "Number of times player won the buzzer race"
+        },
+        "isOnline": {
+          "type": "boolean",
+          "description": "Online presence flag"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Whether player is the room host"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time player joined"
+        }
+      },
+      "required": ["playerId", "name", "score", "joinedAt"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "Individual player vote record for a round",
+      "type": "object",
+      "properties": {
+        "playerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "ID of voter"
+        },
+        "choice": {
+          "type": "string",
+          "enum": ["correct", "wrong"],
+          "description": "Vote judgment"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Vote cast timestamp"
+        }
+      },
+      "required": ["playerId", "choice", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/Room"
+      },
+      "description": "Primary room state, configuration, and active round metadata"
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": {
+        "$ref": "#/entities/Player"
+      },
+      "description": "List of players registered in the room with live scores"
+    },
+    "/rooms/{roomId}/rounds/{roundId}/votes/{playerId}": {
+      "schema": {
+        "$ref": "#/entities/Vote"
+      },
+      "description": "Atomic vote records cast by players in each round"
+    }
+  }
+}

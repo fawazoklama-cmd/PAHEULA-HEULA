@@ -1,0 +1,6 @@
+{
+  "name": "PAHEULA-HEULA",
+  "description": "Website kuis multiplayer realtime berbasis buzzer dan voting bertema Modern Sunda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
