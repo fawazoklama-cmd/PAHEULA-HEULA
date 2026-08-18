@@ -3,6 +3,7 @@ import { Copy, Check, Share2, Play, Sliders, Users, Crown, Shield, LogOut } from
 import { Room, Player } from '../types';
 import { PlayerList } from '../components/PlayerList';
 import { VibrantGeometricDiamond } from '../components/SundaOrnaments';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface LobbyProps {
   room: Room;
@@ -30,28 +31,40 @@ export const Lobby: React.FC<LobbyProps> = ({
   const currentCount = playerList.length;
   const maxPlayers = room.settings.maxPlayers;
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(room.code);
-    setCopied(true);
-    onAddToast(`Kode room ${room.code} berhasil disalin!`, 'success');
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyCode = async () => {
+    const success = await copyToClipboard(room.code);
+    if (success) {
+      setCopied(true);
+      onAddToast(`Kode arena ${room.code} berhasil disalin!`, 'success');
+      setTimeout(() => setCopied(false), 2500);
+    } else {
+      onAddToast(`Kode arena: ${room.code}`, 'info');
+    }
   };
 
-  const handleShareLink = () => {
+  const handleShareLink = async () => {
     const url = `${window.location.origin}?room=${room.code}`;
     if (navigator.share) {
-      navigator.share({
-        title: 'Main Kuis PAHEULA-HEULA',
-        text: `Ayo gabung room kuis PAHEULA-HEULA bersama saya! Kode Room: ${room.code}`,
-        url,
-      }).catch(() => {
-        // fallback
-        navigator.clipboard.writeText(url);
-        onAddToast('Tautan room berhasil disalin!', 'success');
-      });
+      try {
+        await navigator.share({
+          title: 'Main Kuis PAHEULA-HEULA',
+          text: `Ayo gabung arena kuis PAHEULA-HEULA bersama saya! Kode: ${room.code}`,
+          url,
+        });
+      } catch (err: unknown) {
+        // User aborted share sheet or unsupported, copy fallback
+        if ((err as Error)?.name !== 'AbortError') {
+          const success = await copyToClipboard(url);
+          if (success) {
+            onAddToast('Tautan arena berhasil disalin!', 'success');
+          }
+        }
+      }
     } else {
-      navigator.clipboard.writeText(url);
-      onAddToast('Tautan room berhasil disalin!', 'success');
+      const success = await copyToClipboard(url);
+      if (success) {
+        onAddToast('Tautan arena berhasil disalin!', 'success');
+      }
     }
   };
 
