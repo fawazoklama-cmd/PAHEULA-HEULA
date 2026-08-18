@@ -263,22 +263,13 @@ wss.on('connection', (ws) => {
       const msg: ClientMessage = JSON.parse(rawData.toString());
       const { type, roomId, playerId, payload } = msg;
 
-      if (!roomId || !rooms.has(roomId)) {
-        if (type === 'join_room' && payload?.code) {
-          // Attempt join by code
-          const targetCode = payload.code.toUpperCase().trim();
-          const targetRoom = rooms.get(targetCode);
-          if (!targetRoom) {
-            ws.send(JSON.stringify({ type: 'error', message: 'Room tidak ditemukan.' }));
-            return;
-          }
-        } else {
-          ws.send(JSON.stringify({ type: 'error', message: 'Room tidak ditemukan atau sudah berakhir.' }));
-          return;
-        }
+      const targetRoomId = roomId || payload?.code?.toUpperCase().trim();
+      if (!targetRoomId || !rooms.has(targetRoomId)) {
+        ws.send(JSON.stringify({ type: 'error', message: 'Room tidak ditemukan atau sudah berakhir.' }));
+        return;
       }
 
-      const room = rooms.get(roomId)!;
+      const room = rooms.get(targetRoomId)!;
 
       if (type === 'join_room') {
         const { playerName, existingPlayerId } = payload || {};
@@ -321,9 +312,9 @@ wss.on('connection', (ws) => {
           }
         }
 
-        clientSockets.set(ws, { roomId, playerId: pId });
+        clientSockets.set(ws, { roomId: room.id, playerId: pId });
 
-        broadcastToRoom(roomId, {
+        broadcastToRoom(room.id, {
           type: 'room_state',
           room,
           message: `${room.players[pId].name} bergabung ke room.`,
@@ -343,6 +334,11 @@ wss.on('connection', (ws) => {
       // 1. ATOMIC FIRST BUZZ LOGIC
       // ===========================
       if (type === 'buzz') {
+        if (room.status === 'paused') {
+          ws.send(JSON.stringify({ type: 'error', message: 'Permainan sedang dijeda oleh admin.' }));
+          return;
+        }
+
         if (room.currentRound.status !== 'buzzer_active' || room.currentRound.buzzerStatus !== 'active') {
           ws.send(JSON.stringify({ type: 'error', message: 'Buzzer sedang tidak aktif atau sudah terkunci.' }));
           return;
@@ -361,7 +357,7 @@ wss.on('connection', (ws) => {
         room.currentRound.status = 'answering';
         player.buzzerWins += 1;
 
-        broadcastToRoom(roomId, {
+        broadcastToRoom(room.id, {
           type: 'room_state',
           room,
           message: `${player.name} mendapatkan giliran!`,

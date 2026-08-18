@@ -61,16 +61,16 @@ export const Lobby: React.FC<LobbyProps> = ({
 
       <div className="relative z-10 max-w-3xl mx-auto w-full">
         {/* Room Code Showcase Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1a261d] border-2 border-[#2E7D32]/20 border-b-4 border-b-[#2E7D32] shadow-xl text-center mb-6">
-          <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#D4A72C]/15 text-[#D4A72C] text-xs font-black uppercase tracking-wider mb-3">
-            <Crown className="w-4 h-4 text-[#D4A72C]" />
-            <span>Lobby Permainan</span>
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#152B1F] border-2 border-[#D4A228]/40 border-b-4 border-b-[#0F3F28] shadow-xl text-center mb-6">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#D4A228]/15 text-[#D4A228] text-xs font-black uppercase tracking-wider mb-3">
+            <Crown className="w-4 h-4 text-[#D4A228]" />
+            <span>Lobby Arena</span>
           </div>
 
           <h1 className="text-xs uppercase font-black tracking-widest text-stone-500 dark:text-stone-400 mb-1">
-            Kode Room Anda
+            Kode Arena Anda
           </h1>
-          <div className="text-5xl sm:text-7xl font-black font-mono tracking-widest text-[#2E7D32] dark:text-emerald-400 my-2">
+          <div className="text-5xl sm:text-7xl font-black font-mono tracking-widest text-[#0F3F28] dark:text-[#E5B83B] my-2">
             {room.code}
           </div>
 
@@ -81,15 +81,15 @@ export const Lobby: React.FC<LobbyProps> = ({
           <div className="flex items-center justify-center gap-3 max-w-xs mx-auto">
             <button
               onClick={handleCopyCode}
-              className="flex-1 py-3 px-4 rounded-2xl bg-[#2E7D32] hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-md cursor-pointer"
+              className="flex-1 py-3 px-4 rounded-2xl bg-[#0F3F28] hover:bg-[#165737] text-[#FFF8E7] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-md border border-[#D4A228]/30 cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-[#E5B83B]" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Tersalin!' : 'Salin Kode'}</span>
             </button>
 
             <button
               onClick={handleShareLink}
-              className="flex-1 py-3 px-4 rounded-2xl bg-[#D4A72C] hover:bg-amber-500 text-stone-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-md cursor-pointer"
+              className="flex-1 py-3 px-4 rounded-2xl bg-[#D4A228] hover:bg-[#E5B83B] text-[#0C1811] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-md cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               <span>Bagikan</span>

@@ -41,8 +41,8 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
         {/* Animated Glow Rings when active */}
         {isActive && (
           <>
-            <div className="absolute w-60 h-60 sm:w-76 sm:h-76 rounded-full bg-[#2E7D32]/25 animate-ping duration-1000" />
-            <div className="absolute w-68 h-68 sm:w-84 sm:h-84 rounded-full bg-[#D4A72C]/20 animate-pulse" />
+            <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-[#D4A228]/30 animate-ping duration-1000" />
+            <div className="absolute w-72 h-72 sm:w-88 sm:h-88 rounded-full bg-[#0F3F28]/25 animate-pulse" />
           </>
         )}
 
@@ -50,7 +50,7 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
         <div
           className={`w-52 h-52 sm:w-68 sm:h-68 rounded-full p-3 sm:p-4 transition-all duration-300 shadow-2xl flex items-center justify-center ${
             isActive
-              ? 'bg-gradient-to-b from-[#D4A72C] via-amber-500 to-[#795548] shadow-[#D4A72C]/40 scale-100 cursor-pointer animate-bounce-subtle'
+              ? 'bg-gradient-to-b from-[#F3CF62] via-[#D4A228] to-[#9E7417] shadow-[#D4A228]/50 scale-100 cursor-pointer'
               : isLocked
               ? 'bg-gradient-to-b from-stone-300 via-stone-400 to-stone-600 dark:from-stone-700 dark:to-stone-900 border-8 border-stone-300 dark:border-stone-700'
               : 'bg-stone-200 dark:bg-stone-800 border-8 border-stone-300 dark:border-stone-700 opacity-80 cursor-not-allowed'
@@ -63,7 +63,7 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
             disabled={!isActive}
             className={`w-full h-full rounded-full flex flex-col items-center justify-center transition-all duration-150 active:scale-95 focus:outline-none select-none cursor-pointer ${
               isActive
-                ? 'bg-gradient-to-b from-[#2E7D32] via-emerald-600 to-emerald-800 text-white shadow-inner active:brightness-110'
+                ? 'bg-gradient-to-b from-[#0F3F28] via-[#165737] to-[#0A2E1D] text-[#FFF8E7] shadow-inner active:brightness-110 border-4 border-[#F3CF62]'
                 : isLocked
                 ? 'bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 cursor-not-allowed'
                 : 'bg-stone-100 dark:bg-stone-800 text-stone-400 cursor-not-allowed'
@@ -71,22 +71,22 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
           >
             {isActive ? (
               <div className="flex flex-col items-center gap-1 sm:gap-2 transform translate-y-[-2px]">
-                <Bell className="w-14 h-14 sm:w-18 sm:h-18 text-[#D4A72C] animate-bounce drop-shadow" />
-                <span className="text-xl sm:text-2xl font-black tracking-wider uppercase drop-shadow-md text-white">
+                <Bell className="w-14 h-14 sm:w-18 sm:h-18 text-[#F3CF62] animate-bounce drop-shadow" />
+                <span className="text-xl sm:text-2xl font-black tracking-wider uppercase drop-shadow-md text-[#FFF8E7]">
                   TEKAN BEL!
                 </span>
-                <span className="text-[10px] sm:text-xs font-bold text-emerald-100 bg-black/30 px-3 py-0.5 rounded-full">
+                <span className="text-[10px] sm:text-xs font-black text-[#F3CF62] bg-black/40 px-3 py-0.5 rounded-full uppercase tracking-wider border border-[#F3CF62]/30">
                   Spasi di keyboard
                 </span>
               </div>
             ) : isLocked ? (
               <div className="flex flex-col items-center gap-1.5 px-4 text-center">
-                <Lock className="w-10 h-10 sm:w-12 sm:h-12 text-[#795548] dark:text-[#D4A72C]" />
-                <span className="text-sm sm:text-base font-black text-[#17221A] dark:text-white uppercase tracking-wider">
+                <Lock className="w-10 h-10 sm:w-12 sm:h-12 text-[#9E7417] dark:text-[#D4A228]" />
+                <span className="text-sm sm:text-base font-black text-[#102217] dark:text-[#FFF8E7] uppercase tracking-wider">
                   BEL TERKUNCI
                 </span>
-                <span className="text-xs text-[#795548] dark:text-stone-300 font-bold line-clamp-1">
-                  {isMyTurn ? 'Giliranmu menjawab!' : `${winnerName || 'Pemain'} menjawab...`}
+                <span className="text-xs text-[#9E7417] dark:text-[#E5B83B] font-black line-clamp-1">
+                  {isMyTurn ? '✨ Giliranmu menjawab!' : `${winnerName || 'Pemain'} menjawab...`}
                 </span>
               </div>
             ) : (
@@ -104,7 +104,7 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
       {/* Helper text below */}
       <div className="mt-4 text-center">
         {isActive && (
-          <p className="text-xs sm:text-sm font-black text-[#2E7D32] dark:text-emerald-300 animate-pulse">
+          <p className="text-xs sm:text-sm font-black text-[#0F3F28] dark:text-[#F3CF62] animate-pulse">
             ⚡ Cepat tekan bel untuk mendapatkan giliran menjawab!
           </p>
         )}
@@ -117,4 +117,5 @@ export const BuzzerButton: React.FC<BuzzerButtonProps> = ({
     </div>
   );
 };
+
 
